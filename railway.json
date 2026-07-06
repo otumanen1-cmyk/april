@@ -1,7 +1,48 @@
 {
+  "runtime": {
+    "python": {
+      "version": "3.11",
+      "pip": {
+        "requirementsFile": "requirements.txt",
+        "preBuild": [
+          "pip install --upgrade pip setuptools wheel"
+        ]
+      }
+    }
+  },
+  "system": {
+    "packages": [
+      "ffmpeg",
+      "ffmpeg-libs",
+      "gcc",
+      "python3.11-dev",
+      "libjpeg-dev",
+      "zlib-devel"
+    ]
+  },
+  "build": {
+    "steps": [
+      {
+        "type": "command",
+        "command": "pip install --no-cache-dir -r requirements.txt"
+      }
+    ]
+  },
   "deploy": {
     "startCommand": "python bot.py",
-    "restartPolicyType": "ON_FAILURE",
-    "restartPolicyMaxRetries": 10
+    "restartPolicy": {
+      "type": "onFailure",
+      "maxRetries": 10
+    },
+    "healthcheck": {
+      "path": "/health",
+      "timeout": 100
+    },
+    "environment": {
+      "RAILWAY_ENVIRONMENT": "True",
+      "PORT": "8080",
+      "PYTHONUNBUFFERED": "1",
+      "PYTHONPATH": "/app"
+    }
   }
 }
