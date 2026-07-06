@@ -1,0 +1,8 @@
+soundcloud-bot/
+├── bot.py
+├── requirements.txt
+├── Procfile
+├── railway.json
+├── .env
+├── .gitignore
+└── README.md
